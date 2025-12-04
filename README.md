@@ -46,13 +46,10 @@ Group management tools for owners & admins.
 
 🔔 Notifications
 
-System notifications for follows, messages, and interactions.
-(Add this if your project includes it)
+System notifications for messages
 
 🛠️ Tech Stack
-
-Backend: Laravel
-
+Backend: Laravel 12
 Database: MySQL / MariaDB
 
 Frontend: React
