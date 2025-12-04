@@ -55,9 +55,8 @@ Backend: Laravel
 
 Database: MySQL / MariaDB
 
-Frontend: (add your tools: Blade, Vue, React… etc.)
-
-Real-time: Laravel Echo / Pusher (if used)
+Frontend: React
+Real-time: Pusher 
 
 📦 Installation
 Requirements
@@ -66,11 +65,9 @@ PHP 8.1+
 
 Composer
 
-MySQL / MariaDB
+MySQL 
 
-Node.js & npm
-
-Steps
+Steps:
 git clone git@github.com:ebraheem54/Qahwa.git
 cd QAHWA
 
