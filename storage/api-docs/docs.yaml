@@ -1,0 +1,851 @@
+openapi: 3.0.0
+info:
+  title: 'API Documentation #reference'
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8000
+  - url: http://{{base_url}}
+  - url: http://{{base_url}}search
+  - url: http://{{base_url}}post-plays
+  - url: http://{{base_url}}pview
+  - url: http://{{base_url}}homepage
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    apikeyAuth:
+      type: http
+      scheme: apikey
+security:
+  - apikeyAuth: []
+tags:
+  - name: Auth
+  - name: Email Verification
+  - name: password-reset
+  - name: Chat
+  - name: Messages
+  - name: follow
+  - name: search
+  - name: Post Viewed
+  - name: homepage
+  - name: Chat Request
+paths:
+  /api/login:
+    post:
+      tags:
+        - Auth
+      summary: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                email: ebraheem.sy370@gmail.com
+                password: Ab@2sAss
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/register:
+    post:
+      tags:
+        - Auth
+      summary: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                first_name: ebraheem
+                last_name: wa
+                bio: hi
+                email: ebraheemd.sy370@gmail.com
+                password: Ab@2sAss
+                password_confirmation: Ab@2sAss
+                birth: '2004-06-04'
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/email/verification:
+    post:
+      tags:
+        - Email Verification
+      summary: email/verification
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                otp_code: 827495
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/email/verification/resend:
+    post:
+      tags:
+        - password-reset
+      summary: resend-otp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example: "{\r\n\"email\":\"ebraheemwolf@gmail.com\",\r\n\r\n}"
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/password-reset/request:
+    post:
+      tags:
+        - password-reset
+      summary: forgetPassword
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                email: salahuobed14@gmail.com
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/password-reset/verify-otp:
+    post:
+      tags:
+        - password-reset
+      summary: VerifyOtp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                otp_code: 381759
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/c/set-new-password:
+    post:
+      tags:
+        - password-reset
+      summary: set-new-password
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                email: salahuobed14@gmail.com
+                password: Ab@ssssss22
+                password_confirmation: Ab@ssssss22
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/create-group:
+    post:
+      tags:
+        - Chat
+      summary: create group
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                name: guys
+                users:
+                  - 1
+                  - 2
+                  - 3
+                  - 4
+                  - 5
+                  - 6
+                description: fuck asdad
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/4/members:
+    post:
+      tags:
+        - Chat
+      summary: add member to chatGroup
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                users:
+                  - 8
+                  - 2
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/4/leave:
+    delete:
+      tags:
+        - Chat
+      summary: leave chat
+      description: >-
+        ### **Allows the authenticated user to leave a group chat.  
+
+        Restrictions: Admins cannot leave if they are the only admin, ensuring
+        the group always has at least one admin.  
+          
+          
+        **
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/4/members/2:
+    delete:
+      tags:
+        - Chat
+      summary: remove member chatGroup
+      description: |-
+        Removes a member from the chat.  
+        **Restrictions:** Only admins can remove other members.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/4/members/3:
+    patch:
+      tags:
+        - Chat
+      summary: Promote Admin In Group Chat
+      description: |-
+        - Allows a chat admin to **promote a member to admin**.  
+            _**Restrictions**_**:** Only admins can perform this action.  
+            **Use case:** Assign administrative privileges to trusted members in a group chat.
+      requestBody:
+        content: {}
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats:
+    get:
+      tags:
+        - Chat
+      summary: get all chats
+      description: >-
+        Returns a list of chats the authenticated user participates in. Each
+        chat includes its **last message** for quick preview.  
+
+        **Use case:** Display chat list on the main chat screen with latest
+        message previews.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/2:
+    get:
+      tags:
+        - Chat
+      summary: Show chat content
+      description: >-
+        Retrieves a specific chat’s details including all messages (paginated).
+        Messages deleted by the authenticated user are excluded.  
+
+        **Use case:** Open a chat to see the full conversation.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/2/messages:
+    post:
+      tags:
+        - Messages
+      summary: Send message
+      description: >-
+        Send a message to a chat. Supports text, image, video, audio, and
+        generic file messages. Can reply to another message or mark as
+        forwarded.
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                message_type:
+                  type: string
+                  example: text
+                content:
+                  type: string
+                  example: 'ks am al computer graphics '
+                file:
+                  type: string
+                  format: binary
+                reply_to:
+                  type: integer
+                  example: '23'
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/2/messages/20:
+    post:
+      tags:
+        - Messages
+      summary: update message
+      description: >-
+        Retrieve all messages in a chat (paginated). Excludes messages deleted
+        by the current user.
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                message_type:
+                  type: string
+                  example: image
+                content:
+                  type: string
+                  example: v
+                file:
+                  type: string
+                  format: binary
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/chats/1/messages/1:
+    delete:
+      tags:
+        - Messages
+      summary: Delete Message from All
+      description: >-
+        Delete a message for all participants in a chat. Removes associated
+        files from storage if any.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/follows/1:
+    post:
+      tags:
+        - follow
+      summary: follow
+      description: remove follower thats follow you
+      requestBody:
+        content: {}
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /follow/followers:
+    get:
+      tags:
+        - follow
+      summary: get followers
+      description: its return the accounts thats follow you
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /follow/followeds:
+    get:
+      tags:
+        - follow
+      summary: get following
+      description: its return the accounts that you are follow them
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /follow/remove/1:
+    post:
+      tags:
+        - follow
+      summary: remove follower
+      description: remove follower thats follow you
+      requestBody:
+        content: {}
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/follows/mutual/1:
+    get:
+      tags:
+        - follow
+      summary: check if friend
+      description: its check if you follow a pirson and he is also follows you
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /follow/friend-list:
+    get:
+      tags:
+        - follow
+      summary: friend-list
+      description: >-
+        its return a list accounts thats follow you and follow them in the same
+        time
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /user:
+    get:
+      tags:
+        - search
+      summary: search users
+      description: this api search in users
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: qry
+          in: query
+          schema:
+            type: string
+          example: ee
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /post:
+    get:
+      tags:
+        - search
+      summary: search post
+      description: this api search in posts
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: qry
+          in: query
+          schema:
+            type: string
+          example: ss
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /video:
+    get:
+      tags:
+        - homepage
+      summary: get videos
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /podcast:
+    get:
+      tags:
+        - homepage
+      summary: get podcast
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /livestream:
+    get:
+      tags:
+        - homepage
+      summary: get livestream
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /list:
+    get:
+      tags:
+        - search
+      summary: show search list
+      description: this api show the search list
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /delete/1:
+    delete:
+      tags:
+        - search
+      summary: delete search
+      description: this route delete a search by sending its id in api
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /2:
+    post:
+      tags:
+        - Post Viewed
+      summary: add viewed post
+      requestBody:
+        content: {}
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /played:
+    get:
+      tags:
+        - Post Viewed
+      summary: show video list
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: type
+          in: query
+          schema:
+            type: string
+          example: video
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /list-p:
+    get:
+      tags:
+        - Post Viewed
+      summary: show podcast list
+      description: this api return a list of watched podcast
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/requests:
+    get:
+      tags:
+        - Chat Request
+      summary: All Chat Request
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    post:
+      tags:
+        - Chat Request
+      summary: Request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                receiver_id: 67
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /api/requests/4/accept:
+    patch:
+      tags:
+        - Chat Request
+      summary: Accept Request
+      requestBody:
+        content: {}
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
