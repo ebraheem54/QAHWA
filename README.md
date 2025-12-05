@@ -52,7 +52,6 @@ System notifications for messages
 Backend: Laravel 12
 Database: MySQL / MariaDB
 
-Frontend: React
 Real-time: Pusher 
 
 📦 Installation
